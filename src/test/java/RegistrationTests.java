@@ -28,4 +28,26 @@ public class RegistrationTests extends TestBase {
 
         $("[data-testid=register-error-message]").shouldHave(text("Username already taken"));
     }
+
+    @Test
+    void twoDifferentPasswordsRegistrationTests() {
+        open("/register");
+
+        $("[data-testid=register-login-input]").setValue("user1");
+        $("[data-testid=register-password-input]").setValue("firstpassword");
+        $("[data-testid=confirm-password-input]").setValue("secondpassword").pressEnter();
+
+        $("[data-testid=register-error-message]").shouldHave(text("Passwords do not match"));
+    }
+
+    @Test
+    void EmptyInputsRegistrationTests() {
+        open("/register");
+
+        $("[data-testid=register-login-input]").setValue("");
+        $("[data-testid=register-password-input]").setValue("");
+        $("[data-testid=confirm-password-input]").setValue("").pressEnter();
+
+        $("[data-testid=register-error-message]").shouldHave(text("Login and password are required (minimum 3 and 6 characters)"));
+    }
 }

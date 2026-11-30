@@ -35,4 +35,25 @@ public class LoginTests extends TestBase {
 
     $("[data-testid=error-message]").shouldHave(text("Password is required (minimum 6 characters)"));
   }
+
+  @Test
+  void wrongLoginTest() {
+    open("/login");
+
+    $("[data-testid=login-input]").setValue("логин");
+    $("[data-testid=password-input]").setValue("password1").pressEnter();
+
+    $("[data-testid=error-message]").shouldHave(text("Wrong login or password"));
+  }
+
+  @Test
+  void wrongPasswordTest() {
+    open("/login");
+
+    $("[data-testid=login-input]").setValue("user1");
+    $("[data-testid=password-input]").setValue("пароль").pressEnter();
+
+    $("[data-testid=error-message]").shouldHave(text("Wrong login or password"));
+  }
+
 }
