@@ -30,7 +30,7 @@ public class RegistrationTests extends TestBase {
     }
 
     @Test
-    void twoDifferentPasswordsRegistrationTests() {
+    void twoDifferentPasswordsRegistrationTest() {
         open("/register");
 
         $("[data-testid=register-login-input]").setValue("user1");
@@ -41,7 +41,7 @@ public class RegistrationTests extends TestBase {
     }
 
     @Test
-    void EmptyInputsRegistrationTests() {
+    void emptyInputsRegistrationTest() {
         open("/register");
 
         $("[data-testid=register-login-input]").setValue("");
